@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>محراب | منصة تنظيم الوقت والتعلّم</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ شاشة الدخول ============ -->
+<div id="auth" class="auth">
+  <div class="card authcard">
+    <svg class="logo big" viewBox="0 0 64 64"><use href="#logo"/></svg>
+    <h1>محراب</h1>
+    <p class="note">وقتك عبادة… نظّمه وتعلّم بذكاء</p>
+    <div class="row">
+      <button id="tabLogin" class="p">تسجيل الدخول</button>
+      <button id="tabSignup">حساب جديد</button>
+    </div>
+    <form id="authForm" autocomplete="off">
+      <input id="aName" placeholder="الاسم" hidden>
+      <input id="aUser" placeholder="اسم المستخدم" required>
+      <input id="aPass" type="password" placeholder="كلمة المرور (6 أحرف على الأقل)" required minlength="6">
+      <input id="aAge" type="number" min="5" max="99" placeholder="العمر" hidden>
+      <button class="p wide" id="aGo">دخول</button>
+      <div id="aErr" class="err"></div>
+    </form>
+  </div>
+</div>
+
+<!-- ============ التطبيق ============ -->
+<div id="app" hidden>
+  <header>
+    <svg class="logo" viewBox="0 0 64 64"><use href="#logo"/></svg>
+    <div class="grow"><h1>محراب</h1><small id="hello"></small></div>
+    <div class="score"><b id="score">0</b><span>نقطة</span></div>
+    <button id="logout" class="ghost">خروج</button>
+  </header>
+
+  <div class="levelbox">
+    <div class="note"><span id="lvl"></span> <span id="streak"></span></div>
+    <div class="bar"><i id="lvlbar"></i></div>
+  </div>
+
+  <nav id="nav">
+    <button class="on" data-t="timer">⏱ المؤقت</button>
+    <button data-t="subjects">📚 موادي</button>
+    <button data-t="tasks">✅ المهام</button>
+    <button data-t="plan">📅 الخطة</button>
+    <button data-t="board">🏆 المتصدرين</button>
+  </nav>
+
+  <main>
+    <section id="timer" class="on card">
+      <h2>جلسة تركيز</h2>
+      <select id="subSel"></select>
+      <div class="row" id="modes"></div>
+      <div class="f set">
+        <label>تركيز (دقيقة)<input id="cf" type="number" min="5" max="120"></label>
+        <label>راحة<input id="cb" type="number" min="1" max="30"></label>
+        <label>راحة طويلة<input id="cl" type="number" min="5" max="60"></label>
+      </div>
+      <button class="wide" id="csave">حفظ أوقاتي</button>
+      <div class="ring">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" class="track"/><circle id="arc" cx="50" cy="50" r="45" class="arc"/></svg>
+        <div class="t"><span id="clock">25:00</span><small id="lbl">جاهز؟</small></div>
+      </div>
+      <div class="row"><button class="p" id="go">ابدأ</button><button id="rs">إعادة</button></div>
+      <div class="stats">
+        <div><b id="s1">0</b>جلسات اليوم</div>
+        <div><b id="s2">0</b>دقائق تركيز</div>
+        <div><b id="s3">0</b>مهام مكتملة</div>
+      </div>
+    </section>
+
+    <section id="subjects" class="card">
+      <h2>المواد اللي عليّ</h2>
+      <div class="f"><input id="sn" placeholder="اسم المادة (مثال: رياضيات)">
+        <select id="sd"><option value="1">سهلة</option><option value="2" selected>متوسطة</option><option value="3">صعبة</option></select></div>
+      <div class="f"><input id="se" type="date" title="تاريخ الامتحان"><button class="p" id="sa">إضافة مادة</button></div>
+      <ul id="sl"></ul>
+    </section>
+
+    <section id="tasks" class="card">
+      <h2>المهام</h2>
+      <div class="f"><input id="tt" placeholder="اكتب مهمة…"><input id="tm" type="number" min="5" step="5" placeholder="دقائق"></div>
+      <button class="p wide" id="ta">إضافة مهمة (+5 نقاط عند الإنجاز)</button>
+      <div class="bar"><i id="pb"></i></div><div class="note" id="pt"></div>
+      <ul id="tl"></ul>
+    </section>
+
+    <section id="plan" class="card">
+      <h2>الخطة الأسبوعية</h2>
+      <p class="note">بتتبني من موادك وصعوبتها وقرب الامتحانات.</p>
+      <label class="note">ساعات المذاكرة يوميًا: <b id="hv">3</b></label>
+      <input id="hours" type="range" min="1" max="8" step="0.5" value="3">
+      <div class="row"><button class="p" id="pg">ولّد الخطة</button><button id="pdf" hidden>⬇ تحميل PDF</button></div>
+      <div class="note" id="pmsg"></div>
+      <div id="printArea" hidden>
+        <div class="phead">
+          <svg class="logo" viewBox="0 0 64 64"><use href="#logo"/></svg>
+          <div><h2 id="ptitle"></h2><small id="psub"></small></div>
+        </div>
+        <div class="tw"><table id="ptab"></table></div>
+        <h3>💡 نصايح لك</h3>
+        <ul id="ptips" class="tips"></ul>
+      </div>
+      <h3>اسأل مساعد محراب</h3>
+      <div class="f"><input id="ci" placeholder="اسأل عن تنظيم الوقت أو شرح درس…"><button class="p" id="cs">إرسال</button></div>
+      <div class="out" id="co"></div>
+    </section>
+
+    <section id="board" class="card">
+      <h2>لوحة المتصدرين</h2>
+      <ol id="bl"></ol>
+    </section>
+  </main>
+</div>
+
+<!-- شعار محراب -->
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="logo" viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="16" fill="#0f5c4a"/>
+    <path d="M14 54V30a18 18 0 0 1 36 0v24" fill="none" stroke="#e8c36a" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M23 54V31a9 9 0 0 1 18 0v23" fill="none" stroke="#e8c36a" stroke-width="2.5" opacity=".6"/>
+    <circle cx="32" cy="36" r="4.5" fill="#e8c36a"/>
+  </symbol>
+</defs></svg>
+
+<script src="app.js"></script>
+</body>
+</html>
